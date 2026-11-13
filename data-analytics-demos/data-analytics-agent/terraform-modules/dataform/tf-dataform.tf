@@ -39,8 +39,7 @@ variable "project_number" {}
 variable "bigquery_agentic_beans_raw_dataset" {}
 variable "bigquery_agentic_beans_raw_staging_load_dataset" {}
 variable "gcp_account_name" {}
-
-data "google_client_config" "current" {}
+variable "terraform_service_account" {}
 
 
 ####################################################################################
@@ -175,7 +174,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces?workspaceId=telemetry-coffee-machine-original \
@@ -193,7 +192,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces?workspaceId=telemetry-coffee-machine-auto \
@@ -215,7 +214,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-original:makeDirectory \
@@ -234,7 +233,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-auto:makeDirectory \
@@ -257,7 +256,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-original:makeDirectory \
@@ -277,7 +276,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-auto:makeDirectory \
@@ -302,7 +301,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-original:makeDirectory \
@@ -323,7 +322,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-auto:makeDirectory \
@@ -363,7 +362,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-original:writeFile \
@@ -386,7 +385,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-auto:writeFile \
@@ -428,7 +427,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-original:writeFile \
@@ -451,7 +450,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-auto:writeFile \
@@ -494,7 +493,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-original:writeFile \
@@ -517,7 +516,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-auto:writeFile \
@@ -560,7 +559,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-original:writeFile \
@@ -583,7 +582,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-auto:writeFile \
@@ -612,7 +611,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-original:commit \
@@ -638,7 +637,7 @@ provisioner "local-exec" {
   when    = create
   command = <<EOF
     curl \
-      --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+      --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
       --header "Accept: application/json" \
       --header "Content-Type: application/json" \
       -X POST  https://dataform.googleapis.com/v1beta1/projects/${var.project_id}/locations/${var.dataform_region}/repositories/${google_dataform_repository.dataform_repository.name}/workspaces/telemetry-coffee-machine-auto:commit \

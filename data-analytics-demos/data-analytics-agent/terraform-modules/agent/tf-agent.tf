@@ -43,8 +43,7 @@ variable "vertex_ai_region" {}
 variable "dataform_region" {}
 variable "project_number" {}
 variable "dataform_service_account" {}
-
-data "google_client_config" "current" {}
+variable "terraform_service_account" {}
 
 
 ####################################################################################
@@ -222,7 +221,7 @@ resource "null_resource" "cloudbuild_data_analytics_agent_docker_image" {
     command = <<EOF
 json=$(curl --request POST \
   "https://cloudbuild.googleapis.com/v1/projects/${var.project_id}/builds" \
-  --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+  --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
   --header "Accept: application/json" \
   --header "Content-Type: application/json" \
   --data '{"source":{"storageSource":{"bucket":"${var.data_analytics_agent_code_bucket}","object":"data-analytics-agent/data-analytics-agent.zip"}},"steps":[{"name":"gcr.io/cloud-builders/docker","args":["build","-t","${var.cloud_run_region}-docker.pkg.dev/${var.project_id}/cloud-run-source-deploy/data-analytics-agent","."]},{"name":"gcr.io/cloud-builders/docker","args":["push","${var.cloud_run_region}-docker.pkg.dev/${var.project_id}/cloud-run-source-deploy/data-analytics-agent"]}]}' \
@@ -238,7 +237,7 @@ while [[ "$${build_status_id}" == "PENDING" || "$${build_status_id}" == "QUEUED"
     sleep 5
     build_status_json=$(curl \
     "https://cloudbuild.googleapis.com/v1/projects/${var.project_id}/builds/$${build_id}" \
-    --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+    --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
     --header "Accept: application/json" \
     --compressed)
 

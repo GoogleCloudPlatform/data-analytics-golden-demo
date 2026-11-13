@@ -43,9 +43,6 @@ variable "curl_impersonation" {}
 variable "bigquery_region" {}
 variable "vertex_ai_region" {}
 
-data "google_client_config" "current" {
-}
-
 
 # Define the list of notebook files to be created
 locals {

@@ -65,9 +65,6 @@ variable "governed_data_code_bucket" {}
 variable "governed_data_scan_bucket" {}
 variable "dataflow_staging_bucket" {}
 
-data "google_client_config" "current" {
-}
-
 ####################################################################################
 # Bucket for all data (BigQuery, Spark, etc...)
 # This is your "Data Lake" bucket
@@ -412,7 +409,7 @@ resource "null_resource" "colab_runtime_template" {
     command = <<EOF
   curl -X POST \
   https://${var.colab_enterprise_region}-aiplatform.googleapis.com/ui/projects/${var.project_id}/locations/${var.colab_enterprise_region}/notebookRuntimeTemplates?notebookRuntimeTemplateId=colab-enterprise-template \
-  --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+  --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
   --header "Content-Type: application/json" \
   --data '{
         displayName: "colab-enterprise-template", 
@@ -444,7 +441,7 @@ resource "null_resource" "colab_runtime" {
     command = <<EOF
   curl -X POST \
   https://${var.colab_enterprise_region}-aiplatform.googleapis.com/ui/projects/${var.project_id}/locations/${var.colab_enterprise_region}/notebookRuntimes:assign \
-  --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+  --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
   --header "Content-Type: application/json" \
   --data '{
       notebookRuntimeTemplate: "projects/${var.project_number}/locations/${var.colab_enterprise_region}/notebookRuntimeTemplates/colab-enterprise-template",
@@ -922,7 +919,7 @@ resource "null_resource" "analyticshub_daily_weather_data" {
     command = <<EOF
   curl --request POST \
     "https://analyticshub.googleapis.com/v1/projects/${var.project_number}/locations/${var.multi_region}/dataExchanges/governed_data_data_exchange/listings/governed_data_data_listing:subscribe" \
-    --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+    --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
     --header "Accept: application/json" \
     --header "Content-Type: application/json" \
     --data '{"destinationDataset":{"datasetReference":{"datasetId":"${var.bigquery_analytics_hub_subscriber_dataset}","projectId":"${var.project_id}"},"friendlyName":"${var.bigquery_analytics_hub_subscriber_dataset}","location":"${var.multi_region}","description":"${var.bigquery_analytics_hub_subscriber_dataset}"}}' \
@@ -943,7 +940,7 @@ resource "null_resource" "copy_raw_files_customer" {
     command = <<EOF
   curl --request POST \
     "https://storage.googleapis.com/storage/v1/b/data-analytics-golden-demo/o/data-bytes%2Fdata-governance%2Fv1%2Fcustomer%2Fcustomer.avro/copyTo/b/${var.governed_data_raw_bucket}/o/customer%2Fcustomer.avro" \
-    --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+    --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
     --header "Accept: application/json" \
     --header "Content-Type: application/json" \
     --data '' \
@@ -961,7 +958,7 @@ resource "null_resource" "copy_raw_files_customer_transaction" {
     command = <<EOF
   curl --request POST \
     "https://storage.googleapis.com/storage/v1/b/data-analytics-golden-demo/o/data-bytes%2Fdata-governance%2Fv1%2Fcustomer_transaction%2Fcustomer_transaction.parquet/copyTo/b/${var.governed_data_raw_bucket}/o/customer_transaction%2Fcustomer_transaction.parquet" \
-    --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+    --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
     --header "Accept: application/json" \
     --header "Content-Type: application/json" \
     --data '' \
@@ -979,7 +976,7 @@ resource "null_resource" "copy_raw_files_product" {
     command = <<EOF
   curl --request POST \
     "https://storage.googleapis.com/storage/v1/b/data-analytics-golden-demo/o/data-bytes%2Fdata-governance%2Fv1%2Fproduct%2Fproduct.json/copyTo/b/${var.governed_data_raw_bucket}/o/product%2Fproduct.json" \
-    --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+    --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
     --header "Accept: application/json" \
     --header "Content-Type: application/json" \
     --data '' \
@@ -997,7 +994,7 @@ resource "null_resource" "copy_raw_files_product_category" {
     command = <<EOF
   curl --request POST \
     "https://storage.googleapis.com/storage/v1/b/data-analytics-golden-demo/o/data-bytes%2Fdata-governance%2Fv1%2Fproduct_category%2Fproduct_category.csv/copyTo/b/${var.governed_data_raw_bucket}/o/product_category%2Fproduct_category.csv" \
-    --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+    --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
     --header "Accept: application/json" \
     --header "Content-Type: application/json" \
     --data '' \

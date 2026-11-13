@@ -60,9 +60,6 @@ variable "bigquery_data_analytics_agent_metadata_dataset" {}
 variable "data_analytics_agent_bucket" {}
 variable "data_analytics_agent_code_bucket" {}
 
-data "google_client_config" "current" {
-}
-
 ####################################################################################
 # RAW: UDFs
 ####################################################################################
@@ -228,7 +225,7 @@ resource "null_resource" "call_sp_initialize" {
     command = <<EOF
   curl -X POST \
   https://bigquery.googleapis.com/bigquery/v2/projects/${var.project_id}/jobs \
-  --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+  --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
   --header "Content-Type: application/json" \
   --data '{ "configuration" : { "query" : { "query" : "CALL `${var.project_id}.${var.bigquery_agentic_beans_raw_dataset}.initialize`();", "useLegacySql" : false } } }'
 EOF
@@ -269,7 +266,7 @@ resource "null_resource" "taxi_call_sp_initialize" {
     command = <<EOF
   curl -X POST \
   https://bigquery.googleapis.com/bigquery/v2/projects/${var.project_id}/jobs \
-  --header "Authorization: Bearer ${data.google_client_config.current.access_token}" \
+  --header "Authorization: Bearer $(gcloud auth print-access-token --impersonate-service-account=${var.terraform_service_account})" \
   --header "Content-Type: application/json" \
   --data '{ "configuration" : { "query" : { "query" : "CALL `${var.project_id}.${var.bigquery_nyc_taxi_curated_dataset}.initialize`();", "useLegacySql" : false } } }'
 EOF

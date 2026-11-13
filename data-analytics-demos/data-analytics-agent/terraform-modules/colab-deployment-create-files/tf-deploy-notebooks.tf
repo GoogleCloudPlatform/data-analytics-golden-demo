@@ -54,9 +54,6 @@ variable agent_engine_service_account {}
 variable dataform_service_account {}
 variable bigquery_non_multi_region{}
 
-data "google_client_config" "current" {
-}
-
 
 # Define the list of notebook files to be created
 locals {

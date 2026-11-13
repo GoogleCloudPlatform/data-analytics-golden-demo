@@ -389,6 +389,7 @@ module "deploy-notebooks-module-deploy" {
   gcp_account_name                        = var.gcp_account_name
   curl_impersonation                      = local.local_curl_impersonation
   bigquery_region                         = var.bigquery_region
+  terraform_service_account               = module.service-account.deployment_service_account
 
   depends_on = [
     module.project,

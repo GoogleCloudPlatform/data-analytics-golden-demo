@@ -224,6 +224,7 @@ module "dataform" {
   bigquery_agentic_beans_raw_dataset              = var.bigquery_agentic_beans_raw_dataset
   bigquery_agentic_beans_raw_staging_load_dataset = var.bigquery_agentic_beans_raw_staging_load_dataset
   gcp_account_name                 = var.gcp_account_name
+  terraform_service_account        = module.service-account.deployment_service_account
 
   depends_on = [
     module.project,
@@ -255,6 +256,7 @@ module "agent" {
   dataform_region                  = var.dataform_region
   project_number                   = var.project_number == "" ? module.project[0].output-project-number : var.project_number
   dataform_service_account         = module.dataform.bigquery_pipeline_service_account_email
+  terraform_service_account        = module.service-account.deployment_service_account
 
   depends_on = [
     module.project,
@@ -387,6 +389,7 @@ module "deploy-notebooks-module-deploy" {
   gcp_account_name                    = var.gcp_account_name
   dataflow_staging_bucket             = local.dataflow_staging_bucket
   #dataflow_service_account            = module.resources.dataflow_service_account
+  terraform_service_account           = module.service-account.deployment_service_account
 
   depends_on = [
     module.project,
